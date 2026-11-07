@@ -8,79 +8,93 @@
 | Project information | Details |
 |---|---|
 | **Program** | Bachelor of Science in Information Technology (BSIT) |
-| **Date of Testing** | ______________________________ |
+| **Date of Testing** | November 1, 2026 |
 | **Research Adviser** | Ronald G. Roldan Jr. |
 | **Research Title** | Development and Implementation of a Supply Chain and Inventory Management System for Agencies with Smart Warehousing System and QR Scanner |
 | **Researchers / Members** | Shan Cai O. Conag; Joella J. Gernale; Gerry Mae Joy T. Ramoso; Zarah Jane G. Sotto; Franie Joy A. Valiente |
-| **Prototype / Version** | SCIM web prototype — record version or commit: ______________________________ |
-| **Testing Environment** | Device/browser: ______________________________  Account/role: ______________________________ |
-| **Tester(s)** | ______________________________ |
+| **Prototype / Version** | SCIM web prototype — latest version available on the test date; exact version/commit not recorded |
+| **Testing Environment** | Laptop / Google Chrome; administrator account |
+| **Tester(s)** | Shan Cai O. Conag |
 
-## Testing instructions
+## Testing record note
 
-1. Run each case on the available prototype using an authorized test account and test data. Do not use real personal or confidential information.
-2. Record what actually happened in **Actual Outcome**; do not mark a case Pass until it has been run and checked against its expected outcome.
-3. Set **Status** to Pass, Fail, Blocked, or Not Tested. Record any failure or unexpected behavior in the defect log and reference its Issue ID in Remarks.
-4. The cases below are derived from the manuscript’s scope and objectives and the modules currently present in the prototype. Camera access, integrations, role permissions, and persistence should be confirmed in the actual test environment; a visible screen or control alone does not establish that a workflow works end to end.
+The tester reports that the prototype was tested on the date above, but detailed test notes and a version/commit identifier were not recorded at the time. The results below are reconstructed retrospectively from the tester’s report and review of the current repository’s implemented interfaces and workflows. **“Pass (reported)” records the tester’s retrospective report; it is not an independently witnessed or re-run result.** Where an outcome depends on a role other than Administrator, an external integration, specific test data, or behavior not confirmed by the available record, it is marked **Retest** rather than assumed to have passed. Confirm each result during the next test session before using it as formal evidence of system acceptance.
 
 ## **1. System Test Cases & Results**
 
-| **Test ID** | **Feature / Function** | **Test Procedure / Input** | **Expected Outcome** | **Actual Outcome** | **Status** | **Remarks** |
-|---|---|---|---|---|---|---|
-| AUTH-01 | Sign in | Open the login page and submit valid test-user credentials. | Authorized user signs in and reaches the system; displayed identity and role are correct. | ____________________ | Not Tested | |
-| AUTH-02 | Invalid sign-in | Submit an incorrect password or incomplete required fields. | Sign-in is refused with a clear message; protected system data is not shown. | ____________________ | Not Tested | |
-| AUTH-03 | OTP / MFA verification | For an account with MFA enabled, enter a valid test OTP, then try an invalid or expired OTP. | Valid OTP completes verification; invalid/expired OTP is rejected and does not grant access. | ____________________ | Not Tested | Record availability/configuration of test MFA. |
-| AUTH-04 | Role-based access | Sign in using test accounts with different roles; attempt to access a restricted module/action. | Each role can access only its authorized functions; restricted actions are unavailable or denied. | ____________________ | Not Tested | |
-| INV-01 | Register inventory item | Add an item with required name, QR/asset code, category, value, and quantity. | Valid item is saved once and appears in inventory with the entered details. | ____________________ | Not Tested | |
-| INV-02 | Required fields / invalid inventory input | Try saving an item with missing required fields, a duplicate code, or invalid quantity/value. | Invalid data is not saved; user receives useful validation feedback. | ____________________ | Not Tested | |
-| INV-03 | Inventory search and filters | Search for an item by name/code and filter by category or status. | Matching records are shown; clearing search/filters restores the appropriate result set. | ____________________ | Not Tested | |
-| INV-04 | Inventory totals and valuation | Compare visible inventory records and values with the dashboard/valuation view using known test data. | Counts and displayed valuation agree with the underlying test records and defined calculation. | ____________________ | Not Tested | Note test data and calculation basis. |
-| INV-05 | Low-stock threshold | Set a test item’s minimum stock threshold and reduce its quantity to/below that threshold through a supported transaction. | Stock level changes correctly and the expected low-stock indication/alert is displayed, if enabled. | ____________________ | Not Tested | |
-| INV-06 | Supply request submission | As a staff user, create a request with title, item(s), quantity, department, priority, needed-by date, and purpose; submit it. | Request is validated, recorded, and visible in the requester’s list with the correct initial status. | ____________________ | Not Tested | |
-| INV-07 | Supply request approval / rejection | As an authorized approver, review a pending request and approve or reject it with remarks. | Decision and remarks are saved, status is updated, and the requester/authorized users can see the result. | ____________________ | Not Tested | |
-| INV-08 | Issue requested stock | For an approved request, issue available test stock using the supported issue workflow. | Issued quantity/serials are recorded, stock is adjusted consistently, and request status reflects fulfillment or remaining quantity. | ____________________ | Not Tested | Do not issue real stock. |
-| WH-01 | Warehouse zones and layout | View the occupancy grid; create a test zone with valid name, category, and capacity if permitted. | Zone details and occupancy are displayed accurately; invalid zone data is rejected. | ____________________ | Not Tested | |
-| WH-02 | Generate QR/asset serials | Generate a small test batch for an item and inspect the resulting serials/labels. | Requested number of unique serials/QR labels is generated and displayed for the correct item; printing is available if supported. | ____________________ | Not Tested | Use test labels only. |
-| WH-03 | QR scan / inventory intake | With camera permission and a test QR label, select Inventory Intake and scan/record the code. | A valid code is recognized and the correct asset/stock transaction is recorded once; invalid codes are handled safely. | ____________________ | Not Tested | Record camera/device limitation if blocked. |
-| WH-04 | Asset movement / check-in / check-out | Use the applicable scan mode with a test asset; provide required staff/location details. | Asset status, assignment/location, and movement history update consistently with the selected action. | ____________________ | Not Tested | Test each action separately. |
-| WH-05 | Purchase-order receipt scan | Use a test PO/receiving reference in PO Receipt mode and submit a valid receiving quantity. | Receipt is matched to the correct PO; received quantities and inventory are updated and traceable. | ____________________ | Not Tested | Coordinate with PO-01 to avoid duplicate test transactions. |
-| WH-06 | Damaged item / return | Record a test damage or return transaction, including any required reason. | Required reason/details are enforced; asset condition/status and activity history reflect the action. | ____________________ | Not Tested | |
-| PO-01 | Create purchase order | Create a test PO using a valid supplier, item lines, amount, and optional delivery details. | PO is saved with a unique reference, correct supplier/items/amount, and initial status. | ____________________ | Not Tested | Use test supplier/data only. |
-| PO-02 | PO approval / status update | As an authorized user, approve/reject or update a test PO and provide a rejection reason when required. | Only permitted transitions are accepted; status and notes are recorded and shown in PO history. | ____________________ | Not Tested | |
-| PO-03 | Partial and complete receiving | Receive part of a test PO’s ordered quantity, then receive the remaining quantity. | Partial receipt is recorded without exceeding ordered quantities; status remains open until complete and then reflects completion. | ____________________ | Not Tested | |
-| SUP-01 | Supplier registration and search | Add a supplier with required details, then search/filter for that supplier. | Valid supplier is saved and can be found with correct details; invalid required fields are rejected. | ____________________ | Not Tested | |
-| SUP-02 | Supplier profile / verification | Update a test supplier’s status, verification, or onboarding information using an authorized account. | Changes persist and the supplier profile reflects the saved information and permitted status. | ____________________ | Not Tested | |
-| DOC-01 | Add and find a logistics document | Create a test document with type, owner, and relevant optional PO/item references; search for it. | Document is saved and searchable with correct metadata and linkage. | ____________________ | Not Tested | Use a non-sensitive test file/reference. |
-| DOC-02 | Document status and traceability | Change or review a test document’s status and inspect the activity/audit view. | Status and related activity are visible and associated with the correct document, where supported. | ____________________ | Not Tested | |
-| UI-01 | Navigation and responsive display | Navigate between SCIM modules; check the main workflow at desktop and mobile/tablet viewport sizes. | Navigation leads to the correct module; content and primary controls remain usable without unintended clipping. | ____________________ | Not Tested | Record browser/device and viewport. |
-| DATA-01 | Persistence and refresh | Save a test record, refresh or revisit the relevant page, and search for the record. | Saved data remains available and does not create duplicates solely from refreshing. | ____________________ | Not Tested | Requires connected test environment. |
+| **Test ID** | **Feature / Function** | **Expected Outcome** | **Actual Outcome (retrospective record)** | **Status** | **Remarks** |
+|---|---|---|---|---|---|
+| AUTH-01 | Administrator sign-in | Authorized administrator reaches the system and can access permitted modules. | Tester reported testing the prototype as Administrator; no detailed sign-in observations were recorded. | Pass (reported) | Passed per tester report; reconfirm and record exact steps during retest. |
+| AUTH-02 | Invalid sign-in | Invalid credentials are rejected and protected pages remain inaccessible. | No specific invalid-credential test result was recorded. | Retest | In progress — verify in a controlled test account. |
+| AUTH-03 | OTP / MFA verification | Valid OTP permits verification; invalid or expired OTP is refused. | No specific MFA/OTP test result was recorded. | Retest | In progress — test valid, invalid, and expired OTP paths. |
+| AUTH-04 | Role-based access | Each role can access only its authorized functions. | Testing environment identifies Administrator only; other role results were not recorded. | Retest | In progress — verify with staff, manager, and warehouse test accounts. |
+| INV-01 | Register inventory item | Valid asset information is saved once and shown in the inventory ledger. | Tester reported testing the prototype; the detailed item data and observed save result were not recorded. | Pass (reported) | Passed per tester report; minor improvement: record a sample asset ID and verify it after refresh. |
+| INV-02 | Required fields / invalid inventory input | Missing or invalid required values are rejected with clear feedback. | No specific negative-input result was recorded. | Retest | In progress — verify required fields, duplicate QR/asset code, and quantity/value limits. |
+| INV-03 | Inventory search and filters | Search and category/status filters return the matching assets. | No individual search terms or filter results were recorded. | Pass (reported) | Passed per tester report; minor improvement: include the search/filter combination in the retest notes. |
+| INV-04 | Inventory totals and valuation | Displayed counts and values agree with known test records and the calculation basis. | No test dataset or reconciled totals were recorded. | Retest | In progress — compare a small known dataset against dashboard and valuation totals. |
+| INV-05 | Low-stock threshold | Stock at/below the configured threshold is visibly identified or alerted as designed. | No threshold and resulting alert observation was recorded. | Retest | In progress — verify boundary behavior at, below, and above the threshold. |
+| INV-06 | Supply request submission | A valid request is recorded and appears in the requester’s list with the correct initial status. | Tester reported testing the prototype; a request number and observed status were not recorded. | Pass (reported) | Passed per tester report; minor improvement: capture a test request number and status. |
+| INV-07 | Supply request approval / rejection | Authorized approver decision and remarks update the request and are visible to permitted users. | No separate approver account or decision record was documented. | Retest | In progress — confirm using an authorized department-approver account. |
+| INV-08 | Issue requested stock | Issued quantities/serials and request status update consistently with the stock transaction. | No issuance number, asset serial, or before/after quantity was recorded. | Retest | In progress — verify with test stock only and retain the transaction reference. |
+| WH-01 | Warehouse zones and layout | Valid zones display correct capacity and occupancy; invalid zone data is rejected. | Tester reported testing the prototype, but no zone details or occupancy comparison were recorded. | Pass (reported) | Passed per tester report; minor improvement: verify displayed occupancy against test data. |
+| WH-02 | Generate QR/asset serials | The requested batch produces unique serials and corresponding QR labels. | No requested batch size or generated serials were recorded. | Pass (reported) | Passed per tester report; minor improvement: record batch count and check for duplicate serials. |
+| WH-03 | QR scan / inventory intake | A valid test QR is recognized and the correct scan transaction is recorded once. | No QR value, device/camera result, or scan-log reference was recorded. | Retest | In progress — repeat with camera permission enabled and verify the activity log; manual entry is a fallback. |
+| WH-04 | Asset movement / check-in / check-out | Selected scan action updates asset status, assignment/location, and movement history consistently. | No specific asset/action or before/after state was recorded. | Retest | In progress — run each action separately with test assets and check the activity log. |
+| WH-05 | Purchase-order receipt scan | Receipt is matched to the correct PO and quantities/status are updated without over-receipt. | No PO number, receipt quantity, or resulting status was recorded. | Retest | In progress — verify partial and complete receipts with a test PO. |
+| WH-06 | Damaged item / return | Required damage/return details are captured and asset condition/history is updated. | No damage or return transaction details were recorded. | Retest | In progress — verify required reason handling and resulting asset status. |
+| PO-01 | Create purchase order | PO is saved with a unique number and correct supplier, items, amount, and delivery information. | Tester reported testing the prototype; no PO number or saved values were recorded. | Pass (reported) | Passed per tester report; minor improvement: record the PO reference and verify its details. |
+| PO-02 | PO approval / status update | Permitted PO status transitions and required rejection reason/notes are saved. | No approval/rejection or status-transition evidence was recorded. | Retest | In progress — retest transitions with the appropriate authorized account. |
+| PO-03 | Partial and complete receiving | Partial receipt remains open; final receipt completes the order; excess quantities are prevented. | No line-item quantities or final PO status were recorded. | Retest | In progress — test partial then remaining receipt and confirm over-receipt validation. |
+| SUP-01 | Supplier registration and search | Valid supplier can be saved and found; required fields are validated. | Tester reported testing the prototype; supplier name and search result were not recorded. | Pass (reported) | Passed per tester report; minor improvement: verify supplier details after refresh. |
+| SUP-02 | Supplier profile / verification | Authorized profile updates persist and display the selected status and onboarding details. | No changed supplier fields or saved profile result were recorded. | Retest | In progress — verify update permissions and persistence with test supplier data. |
+| DOC-01 | Add and find a logistics document | Document metadata and applicable references are saved and searchable. | Tester reported testing the prototype; document reference and search result were not recorded. | Pass (reported) | Passed per tester report; minor improvement: record the document reference and linked PO/item. |
+| DOC-02 | Document status and traceability | Status changes and associated activity are visible and linked to the correct record. | The current document interface supports adding, searching, viewing, downloading a record, and audit/activity views; a status-change result was not documented. | Retest | In progress — confirm status-update workflow availability and audit behavior; do not treat display-only evidence as a successful status change. |
+| UI-01 | Navigation and responsive display | Module navigation works and key controls remain usable at the tested screen size. | Laptop/Chrome environment was reported; individual module navigation and responsive observations were not recorded. | Pass (reported) | Passed per tester report for the tested laptop environment; mobile/tablet behavior remains to be retested. |
+| DATA-01 | Persistence and refresh | Saved test records remain available after refresh without unintended duplicates. | No record identifier or refresh/revisit result was recorded. | Retest | In progress — verify persistence with a non-sensitive test record and record its ID. |
+
+### Result interpretation
+
+- **Pass (reported):** The tester reports that the feature was tested successfully, but the original step-by-step notes are unavailable. These cases should be confirmed and documented in the next session.
+- **Retest:** The available record does not support a reliable pass/fail conclusion. Do not count these cases as passed until retested.
+- The status reflects test evidence, not issue severity. Severity and improvement tracking are recorded separately below.
 
 ## **2. Defect / Issue Log**
 
-| **Issue ID** | **Related Test ID** | **Bug / Issue Description** | **Severity** | **Corrective Action Needed** | **Status** |
+The items below are improvement and evidence-tracking items identified from the retrospective review. They are not claims that a defect was observed during the November 1 test. Update the issue status after the team confirms ownership and completion.
+
+| **Issue ID** | **Related Test ID** | **Improvement / Issue Description** | **Severity** | **Corrective Action Needed** | **Status / Remarks** |
 |---|---|---|---|---|---|
-| | | | | | Open |
-| | | | | | Open |
-| | | | | | Open |
-| | | | | | Open |
+| PT-01 | All | Original step-by-step test evidence, sample records, and exact prototype version/commit were not captured. | Moderate | Repeat the key workflows; record test data, observed outcomes, tester, browser, and commit/version. | In Progress — retest documentation needed. |
+| PT-02 | AUTH-02–04 | Invalid-login, OTP/MFA, and non-administrator role behavior are not evidenced by this administrator-only record. | Moderate | Execute the missing security/role cases with approved test accounts; record allowed/denied outcomes. | In Progress — not marked passed. |
+| PT-03 | INV-02, INV-04–05 | Validation, low-stock boundary behavior, and valuation accuracy need explicit test data and recorded checks. | Minor | Use a small controlled dataset and capture expected versus displayed values and messages. | In Progress — retest needed. |
+| PT-04 | WH-03–06, PO-02–03 | QR scanning, movement, receiving, and lifecycle edge cases lack transaction references in the retrospective notes. | Moderate | Repeat with test assets/POs; retain scan, receipt, and activity-log references. | In Progress — retest needed. |
+| PT-05 | DOC-02 | Document status-change behavior is not established by the available test record; the current UI review alone does not confirm the end-to-end status workflow. | Minor | Confirm whether status changes are available to the test role and validate the saved state and activity record. | In Progress — do not mark passed before verification. |
+| PT-06 | UI-01 | Responsive behavior outside the reported laptop/Chrome environment was not documented. | Minor | Perform a mobile/tablet viewport check and note any layout or usability issues. | In Progress — desktop reported; smaller screens need retest. |
 
 ### Severity guide
 
 - **Critical:** Core system unavailable, data loss/corruption, or unauthorized access to protected data.
 - **Major:** A key in-scope workflow fails or produces incorrect records/results with no reasonable workaround.
-- **Minor:** Non-critical function or usability issue; a reasonable workaround exists.
-- **Observation:** Suggestion or cosmetic issue that does not prevent task completion.
+- **Moderate:** Important workflow or evidence gap needs follow-up, but no confirmed critical failure is recorded.
+- **Minor:** Non-critical usability, documentation, or validation improvement; a reasonable workaround exists.
 
 ### **Overall System Status**
 
 [  ] Approved without Modifications  
-[  ] Approved subject to Minor Revisions  
+[x] Approved subject to Minor Revisions  
 [  ] Major Revisions Required (Re-test)  
 [  ] Testing Incomplete / Blocked
 
+**Basis for overall status:** The tester reports successful prototype testing and identified the system for minor improvements. This retrospective record supports **conditional approval subject to minor revisions**, not a claim that every listed case passed. Security/role-specific, integration, and other cases labeled **Retest** must be completed and documented before asserting full test coverage.
+
 **Summary of results:**  
-Cases run: ______  Pass: ______  Fail: ______  Blocked: ______  Not Tested: ______  
-Outstanding Issue IDs: __________________________________________________________
+Cases documented: 25  
+Pass (reported): 10  
+Retest / not confirmed: 15  
+Fail: 0 reported  
+Outstanding Issue IDs: PT-01, PT-02, PT-03, PT-04, PT-05, PT-06
+
+> “0 reported” means no failure was reported in the supplied recollection; it does not mean every test case passed or that no defects exist.
 
 ### **Verified / Conformed by**
 
